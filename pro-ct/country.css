@@ -1,0 +1,116 @@
+/* ✅ Container for all country details */
+.country-details-container {
+  max-width: 1200px; /* Max width for large screens */
+  margin: 32px auto; /* Centered with margin */
+  padding: 24px;     /* Inner padding */
+  font-family: 'Orbitron', sans-serif; /* Consistent font */
+}
+
+/* ✅ Back button to go to previous page */
+.back-button {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--elements-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px var(--accent-color);
+}
+
+/* ✅ Layout for flag and details side by side */
+.country-details {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap; /* Stack on small screens */
+  gap: 48px;
+  background: var(--elements-color);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  box-shadow: 0 0 20px var(--accent-color);
+  padding: 32px;
+}
+
+/* ✅ Country flag styling */
+.country-details img {
+  flex: 1 1 300px;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 16px var(--accent-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.country-details img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 32px var(--accent-color);
+}
+
+/* ✅ Container for all text details */
+.details-text-container {
+  flex: 1 1 400px;
+}
+
+/* ✅ Inner text items: stacked vertically */
+.details-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.details-text p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ✅ Highlight the labels (Native Name, Population etc.) */
+.details-text b {
+  color: var(--accent-color);
+}
+
+/* ✅ Border countries section */
+.border-countries {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap; /* Wrap on small screens */
+  gap: 8px;
+}
+
+/* ✅ Each border country link */
+.border-countries a {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--elements-color);
+  color: var(--text-color);
+  border-radius: 4px;
+  box-shadow: 0 0 8px var(--accent-color);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.border-countries a:hover {
+  transform: translateY(-2px);
+  background: var(--accent-color);
+  color: #000;
+  box-shadow: 0 0 16px var(--accent-color);
+}
+
+/* ✅ Responsive: stack elements vertically for narrow screens */
+@media (max-width: 940px) {
+  .country-details {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .country-details img {
+    max-width: 100%;
+  }
+}

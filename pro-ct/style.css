@@ -1,0 +1,288 @@
+:root {
+  /* 🎨 Dark theme variables */
+  --background-color: hsl(207, 26%, 17%);
+  --text-color: #ffffff; /* Crisp white text */
+  --elements-color: rgba(45, 45, 45, 0.9); /* Semi-transparent for depth */
+  --accent-color: #00ffff; /* Neon cyan accent */
+
+  /* ☀️ Light theme overrides (used via body.light) */
+  --background-light: #f7f7f7;
+  --text-light: #222;
+  --elements-light: rgba(255, 255, 255, 0.95);
+  --accent-light: #1e90ff;
+}
+
+/* ==================== */
+/* ✅ Base Body Styling */
+/* ==================== */
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+  transition: all 0.3s ease; /* Smooth mode switch */
+  min-height: 100vh;
+}
+
+body.light {
+  /* Overrides when light mode is active */
+  --background-color: var(--background-light);
+  --text-color: var(--text-light);
+  --elements-color: var(--elements-light);
+  --accent-color: var(--accent-light);
+}
+
+/* ==================== */
+/* ✅ Sticky Header Bar */
+/* ==================== */
+.header-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px); /* Glassy look */
+  background: var(--elements-color);
+  box-shadow: 0 4px 12px rgba(0, 255, 255, 0.15);
+  padding: 20px 40px;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title a {
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--accent-color);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* ✅ Username neon styling */
+.username {
+  margin: 0 40px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--accent-color);
+  text-shadow: 0 0 10px var(--accent-color);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ============================== */
+/* ✅ Search Input & Filter Button */
+/* ============================== */
+.search-container {
+  background: var(--elements-color);
+  border-radius: 6px;
+  box-shadow: 0 0 10px var(--accent-color);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.search-container i {
+  margin-right: 8px;
+}
+
+.search-container input {
+  border: none;
+  outline: none;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+}
+
+.region-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--elements-color);
+  color: var(--text-color);
+  box-shadow: 0 0 10px var(--accent-color);
+  cursor: pointer;
+}
+
+/* ================= */
+/* ✅ Theme Toggle  */
+/* ================= */
+.theme-changer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--elements-color);
+  border-radius: 50px; /* Smooth pill */
+  padding: 8px 16px;
+  box-shadow: 0 0 8px var(--accent-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.theme-changer i {
+  font-size: 18px;
+}
+
+.theme-changer:hover {
+  background: var(--accent-color);
+  color: var(--background-color);
+  box-shadow: 0 0 12px var(--accent-color);
+}
+
+/* =================== */
+/* ✅ Logout Button    */
+/* =================== */
+.logout-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--elements-color);
+  color: var(--text-color);
+  box-shadow: 0 0 10px var(--accent-color);
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: var(--accent-color);
+  color: var(--background-color);
+}
+
+/* ================== */
+/* ✅ Region Side Panel */
+/* ================== */
+.side-window {
+  position: fixed;
+  top: 0;
+  right: -60%; /* Off-screen by default */
+  width: 30%;
+  height: 100%;
+  background: var(--elements-color);
+  backdrop-filter: blur(12px);
+  padding: 80px 30px;
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+.side-window h4 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+.side-window .close-window {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+.region-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.region-results .region-option {
+  padding: 10px 20px;
+  background: var(--elements-color);
+  border: none;
+  border-radius: 6px;
+  color: var(--text-color);
+  cursor: pointer;
+  box-shadow: 0 0 6px var(--accent-color);
+  text-align: left;
+}
+
+.region-results .region-option:hover {
+  background: var(--accent-color);
+  color: var(--background-color);
+}
+
+/* ========================= */
+/* ✅ Countries Cards Layout */
+/* ========================= */
+.countries-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.country-card {
+  flex: 0 0 250px;
+  border-radius: 12px;
+  background: var(--elements-color);
+  box-shadow: 0 0 12px var(--accent-color);
+  overflow: hidden;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.country-card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.country-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--accent-color);
+}
+
+.card-text {
+  padding: 16px;
+}
+
+.card-title {
+  margin: 8px 0;
+  font-size: 20px;
+  color: #ffffff; /* Bright in dark mode */
+}
+
+.card-text p {
+  margin: 4px 0;
+  color: #cccccc; /* Softer light gray for info text */
+}
+
+/* ✅ Adjust for light theme */
+body.light .card-title {
+  color: #222;
+}
+
+body.light .card-text p {
+  color: #444;
+}
+
+/* =============== */
+/* ✅ Nav Styling  */
+/* =============== */
+nav a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 50px; /* Pill link style */
+  background: var(--elements-color);
+  color: var(--text-color);
+  text-decoration: none;
+  box-shadow: 0 0 8px var(--accent-color);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background: var(--accent-color);
+  color: var(--background-color);
+  box-shadow: 0 0 12px var(--accent-color);
+}

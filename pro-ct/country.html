@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Details - Countries Stack</title>
+
+  <!-- ✅ Google Font: Orbitron for sci-fi style -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- ✅ Remix Icon for icons like moon, sun, search, close -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- ✅ Main Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="country.css" />
+
+  <!-- ✅ GSAP Animation Library -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+  <!-- ✅ Auth Check, Theme Switcher, Country Logic -->
+  <script src="js/auth.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/country.js" defer></script>
+</head>
+
+<body>
+  <!-- ✅ Site Header -->
+  <header class="header-container">
+    <div class="header-content">
+      <!-- ✅ Project Name -->
+      <h2 class="title">
+        <a href="/">Countries <span class="neon">Stack</span></a>
+      </h2>
+
+      <!-- ✅ Username displayed in the middle -->
+      <span class="username">Hello, RAO</span>
+
+      <!-- ✅ Right Side: nav, theme toggle, logout -->
+      <div class="header-right">
+        <nav>
+          <a href="index.html">Home</a>
+        </nav>
+        <span class="theme-changer">
+          <i class="ri-moon-line"></i> Dark Mode
+        </span>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ Main Content: Country Details -->
+  <main>
+    <div class="country-details-container">
+      <!-- ✅ Back Button -->
+      <span class="back-button" onclick="history.back()">
+        <i class="ri-arrow-left-line"></i> Back
+      </span>
+
+      <!-- ✅ Country Info -->
+      <div class="country-details">
+        <img src="" alt="Country flag" />
+        <div class="details-text-container">
+          <h1>Country Name</h1>
+          <div class="details-text">
+            <p><b>Native Name:</b> <span class="native-name"></span></p>
+            <p><b>Population:</b> <span class="population"></span></p>
+            <p><b>Region:</b> <span class="region"></span></p>
+            <p><b>Sub Region:</b> <span class="sub-region"></span></p>
+            <p><b>Capital:</b> <span class="capital"></span></p>
+            <p><b>Top Level Domain:</b> <span class="top-level-domain"></span></p>
+            <p><b>Currencies:</b> <span class="currencies"></span></p>
+            <p><b>Languages:</b> <span class="languages"></span></p>
+          </div>
+          <div class="border-countries">
+            <b>Border Countries:</b>&nbsp;
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

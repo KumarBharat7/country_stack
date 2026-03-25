@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Countries Stack</title>
+
+  <!-- ✅ Sci-fi Orbitron font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+
+  <!-- ✅ Custom Login Styles -->
+  <link rel="stylesheet" href="login.css">
+
+  <!-- ✅ GSAP for smooth animations -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+  <!-- ✅ Theme toggle logic -->
+  <script src="theme.js" defer></script>
+
+  <!-- ✅ Login script -->
+  <script src="js/login.js" defer></script>
+</head>
+
+<body>
+  <!-- ✅ Decorative neon beam at bottom -->
+  <div class="beam"></div>
+
+  <!-- ✅ Login Box Container -->
+  <div class="container">
+    <!-- ✅ Login Heading -->
+    <h2>Welcome Back</h2>
+
+    <!-- ✅ Username Field -->
+    <input type="text" id="username" placeholder="Enter username" />
+
+    <!-- ✅ Password Field -->
+    <input type="password" id="password" placeholder="Enter password" />
+
+    <!-- ✅ Login Button -->
+    <button onclick="login()">Login</button>
+  </div>
+</body>
+</html>

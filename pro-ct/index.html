@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countries - Countries Stack</title>
+
+  <!-- ✅ Google Font: Orbitron -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- ✅ Remix Icon for all icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- ✅ Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ✅ GSAP Animations + Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <!-- ✅ Header -->
+  <header class="header-container">
+    <div class="header-content">
+      <!-- ✅ Project Name -->
+      <h2 class="title">
+        <a href="/">Countries <span class="neon">Stack</span></a>
+      </h2>
+
+      <!-- ✅ Username in the middle -->
+      <span class="username">Hello, RAO</span>
+
+      <!-- ✅ Right: Search, Filter, Theme Toggle, Logout -->
+      <div class="header-right">
+        <!-- ✅ Search Box -->
+        <div class="search-container">
+          <i class="ri-search-line"></i>
+          <input type="text" placeholder="Search countries..." />
+        </div>
+
+        <!-- ✅ Filter Button -->
+        <button id="openRegionBtn" class="region-btn">Filter by Region</button>
+
+        <!-- ✅ Theme Toggle -->
+        <span class="theme-changer">
+          <i class="ri-moon-line"></i> Dark Mode
+        </span>
+
+        <!-- ✅ Logout -->
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ Side Window for Region Filter -->
+  <div class="side-window">
+    <i class="ri-close-line close-window"></i>
+    <h4>Select Region</h4>
+    <div class="region-results">
+      <button class="region-option" data-region="Africa">Africa</button>
+      <button class="region-option" data-region="Americas">America</button>
+      <button class="region-option" data-region="Asia">Asia</button>
+      <button class="region-option" data-region="Europe">Europe</button>
+      <button class="region-option" data-region="Oceania">Oceania</button>
+    </div>
+  </div>
+
+  <!-- ✅ Countries Cards Container -->
+  <main>
+    <div class="countries-container"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,196 @@
+:root {
+  /* 🌙 Dark theme base colors */
+  --background-color: hsl(207, 26%, 17%);
+  --text-color: #ffffff;
+  --elements-color: rgba(32, 32, 32, 0.4);
+  --accent-color: #00ffff;
+
+  /* ☀️ Light theme colors (activated by body.light) */
+  --background-light: #f7f7f7;
+  --text-light: #222;
+  --elements-light: rgba(255, 255, 255, 0.85);
+  --accent-light: #1e90ff;
+}
+
+body {
+  /* Reset margin & full viewport height */
+  margin: 0;
+  height: 100vh;
+
+  /* Beautiful radial background gradient for dark mode */
+  background: radial-gradient(
+    circle at bottom center,
+    var(--background-color) 0%,
+    #060611 100%
+  );
+
+  /* Orbitron for sci-fi look */
+  font-family: 'Orbitron', sans-serif;
+
+  /* Center content horizontally & vertically */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* No scrollbars */
+  overflow: hidden;
+
+  /* For stacking child elements */
+  position: relative;
+
+  /* Text color & smooth theme transition */
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+body.light {
+  /* 👇 Switch all to light mode */
+  --background-color: var(--background-light);
+  --text-color: var(--text-light);
+  --elements-color: var(--elements-light);
+  --accent-color: var(--accent-light);
+}
+
+/* ✅ Neon Beam Effect at the bottom */
+.beam {
+  position: absolute;
+  bottom: 0;
+  width: 300px;
+  height: 200px;
+
+  /* Neon radial glow */
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 255, 0.3) 0%,
+    rgba(136, 0, 255, 0.05) 70%
+  );
+  filter: blur(18px);
+  border-radius: 50%;
+
+  /* Behind the login box */
+  z-index: 1;
+
+  /* Gentle pulsing animation */
+  animation: pulseBeam 2.5s infinite ease-in-out alternate;
+}
+
+/* ✅ Keyframes for pulsing beam */
+@keyframes pulseBeam {
+  from {
+    transform: scale(1) translateY(0);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.1) translateY(5px);
+    opacity: 1;
+  }
+}
+
+/* ✅ Login Container Box */
+.container {
+  position: relative;
+  z-index: 10; /* Always above beam */
+
+  /* Fixed width & padding for a neat card */
+  width: 360px;
+  padding: 40px;
+  border-radius: 20px;
+
+  /* Glassmorphism effect */
+  background: var(--elements-color);
+  backdrop-filter: blur(16px);
+
+  /* Neon glow */
+  box-shadow: 0 0 25px var(--accent-color);
+
+  /* Centered text */
+  text-align: center;
+
+  /* Start invisible for GSAP animation */
+  opacity: 0;
+  transform: translateY(100px) scaleY(0.01);
+  transform-origin: bottom;
+}
+
+/* ✅ Subtle floating animation for container */
+.container.floating {
+  animation: levitate 5s ease-in-out infinite alternate;
+}
+
+/* Floating keyframes */
+@keyframes levitate {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+/* ✅ Login Heading */
+.container h2 {
+  color: var(--accent-color);
+  font-size: 26px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 6px var(--accent-color);
+}
+
+/* ✅ Cool underline gradient bar */
+.container h2::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 2px;
+  margin: 10px auto 0;
+  background: linear-gradient(to right, var(--accent-color), #cc00ff);
+  box-shadow: 0 0 8px #cc00ff;
+}
+
+/* ✅ Input Fields */
+.container input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+
+  /* Futuristic input borders */
+  border: 1px solid var(--accent-color);
+  background: transparent;
+  color: var(--text-color);
+  border-radius: 8px;
+
+  font-size: 15px;
+  outline: none;
+}
+
+/* ✅ Placeholder styling */
+.container input::placeholder {
+  color: #aaa;
+}
+
+/* ✅ Login Button */
+.container button {
+  width: 100%;
+  padding: 12px;
+
+  /* Neon gradient background */
+  background: linear-gradient(90deg, var(--accent-color), #cc00ff);
+  border: none;
+
+  /* Bold text & rounded corners */
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+
+  /* Clickable & animated */
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px var(--accent-color);
+}
+
+/* ✅ Button Hover Animation */
+.container button:hover {
+  background: linear-gradient(90deg, #cc00ff, var(--accent-color));
+  box-shadow: 0 0 25px #cc00ff;
+  color: #111;
+}
